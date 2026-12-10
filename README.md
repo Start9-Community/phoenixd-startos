@@ -105,7 +105,7 @@ It needs internet to reach that provider and the Lightning network.
 
 Two facts make an on-server indexer usable, and both are worth knowing before changing this code:
 
-- **StartOS mints the bridge listener's certificate per connection over a hostname set that includes the accepted socket's own local address**, so the certificate presented on `10.0.3.1:<port>` carries `IP Address:10.0.3.1` in its SANs and the full chain to this server's root. Hostname verification is not the obstacle it looks like.
+- **StartOS mints the bridge listener's certificate per connection for the name the client sends as SNI**, so the bridge address `startos.internal:<port>` is presented a certificate for `startos.internal` with the full chain to this server's root. Hostname verification is not the obstacle it looks like.
 - **phoenixd's TLS on Linux is rustls reading a PEM bundle** — the first of `/etc/ssl/certs/ca-certificates.crt`, `/etc/pki/tls/certs/ca-bundle.crt`, `/etc/ssl/cert.pem` that exists. Installing this server's root CA into the image's trust store is therefore enough, which is what the `trust-startos-ca` oneshot does.
 
 ## Network Access and Interfaces
@@ -179,7 +179,7 @@ Two.
 
 ## Backups and Restore
 
-Both volumes are copied wholesale — `sdk.Backups.ofVolumes('main', 'startos')`. That is the seed, the channel database, the payment history, and the API password.
+Both volumes are copied wholesale — `sdk.Backups.ofVolumes('main', 'startos')` — less any `*.unparseable-*` copy the SDK sets aside of a config file it could not parse. That is the seed, the channel database, the payment history, and the API password.
 
 **This backup is the wallet, in full.** It is the only recovery path for the balance held in channels, and anyone who holds it holds the funds.
 
