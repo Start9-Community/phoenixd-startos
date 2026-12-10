@@ -22,7 +22,7 @@ export const main = sdk.setupMain(async ({ effects }) => {
     effects,
     { imageId: 'phoenixd' },
     sdk.Mounts.of().mountVolume({
-      volumeId: 'main',
+      volume: sdk.volumes.main,
       subpath: null,
       mountpoint,
       readonly: false,
