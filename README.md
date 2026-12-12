@@ -12,7 +12,7 @@
 [phoenixd](https://github.com/ACINQ/phoenixd/) is ACINQ's server-side Lightning wallet: it runs a node that manages its own channels through ACINQ's LSP, so there is no channel management to do and no separate Bitcoin node to run. This package runs it and exposes its HTTP API.
 
 - **Upstream repo:** <https://github.com/ACINQ/phoenixd/>
-- **Wrapper repo:** <https://github.com/Start9-Community/phoenixd-startos>
+- **Wrapper repo:** <https://github.com/Start9Labs/phoenixd-startos>
 
 ---
 
@@ -37,11 +37,11 @@
 
 One upstream image, with its CA store upgraded by the root `Dockerfile`, a temporary layer that comes out once upstream ships an image built on a fixed store.
 
-| Property      | Value                      |
-| ------------- | -------------------------- |
+| Property      | Value                                |
+| ------------- | ------------------------------------ |
 | Image         | `acinq/phoenixd` + root `Dockerfile` |
-| Architectures | x86_64, aarch64            |
-| Command       | The image's own entrypoint |
+| Architectures | x86_64, aarch64                      |
+| Command       | The image's own entrypoint           |
 
 | Subcontainer   | Purpose                                  |
 | -------------- | ---------------------------------------- |
